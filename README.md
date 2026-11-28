@@ -1,75 +1,68 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Trip Splitter
 
-Currently, two official plugins are available:
+A React and TypeScript application that helps a group track shared trip expenses and calculate individual balances.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Add expenses with description, amount, payer, date and category.
+- Split expenses equally, by exact amounts or percentages.
+- View member balances and expense history.
+- Filter expenses by category.
+- Delete expenses with confirmation.
+- Save data in localStorage so it remains after refreshing the page.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Redux Toolkit
+- React Router
+- Vite
+- CSS
+- Vitest and React Testing Library
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## How to Run
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Clone this repository.
+2. Install dependencies:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+   ```bash
+   npm install
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. Start the development server:
 
+   ```bash
+   npm run dev
+   ```
+
+4. Open the local URL shown in the terminal.
+
+## Project Decisions
+
+1. **State management:** Redux Toolkit stores members and expenses because this data is shared across pages. Form-specific values remain in component state.
+2. **Money calculations:** Amounts are stored as integer paise to avoid floating-point money errors. Splitting and balance calculations are kept in reusable TypeScript utility functions.
+3. **Persistence:** localStorage is handled in the Redux store so expense changes survive page reloads. Sample data is used if saved data is unavailable or unreadable.
+
+For equal splits, remainder paise are assigned in the order members were selected.
+
+## Testing
+
+Run tests using:
+
+```bash
+npm run test
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Split and balance utility tests cover equal, exact and percentage splits, including the ₹100 split between three people.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Form-level automated tests are not yet implemented.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Future Improvements
 
-```
+- Improve accessibility and add more edge-case tests.
+
+## AI Usage
+
+I used ChatGPT to understand the requirements, plan the project structure, debug errors and review implementation ideas. I reviewed and tested the generated suggestions and worked through the application code to understand its functionality.
